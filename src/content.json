@@ -63,7 +63,7 @@
       "bullets": [
         "Built a video search engine that indexes speech (Whisper), on screen text (Tesseract OCR) and frames (OpenCLIP) into timestamped clips across five retrieval channels, with LangGraph conversational search over a custom LangChain retriever.",
         "Engineered resumable ingestion on PostgreSQL with job leases, attempt generations, checksummed stage manifests and atomically published index versions, verified by worker crash, duplicate submission and failed reindex tests.",
-        "Developed a Go API with streaming uploads, SSRF safe URL import, idempotent jobs and signed media URLs in front of a Python FastAPI retrieval service on pgvector and PostgreSQL full text search.",
+        "Developed a Go API with streaming uploads, SSRF safe URL import, idempotent jobs and signed media URLs in front of a Python FastAPI retrieval service on pgvector and PostgreSQL full text search, with micro-batched query encoding for 1.5x throughput at 32 concurrent clients.",
         "Evaluated six retrieval arms on held out videos: a scikit-learn scorer over 25 cross modal features raised top 1 success from 26% to 48% over fixed rank fusion, while transcript only search reached 56% (79 AI written labels)."
       ],
       "links": [
@@ -104,6 +104,7 @@
         "PostgreSQL",
         "Python",
         "Docker",
+        "Kubernetes",
         "Prometheus",
         "React"
       ],
@@ -119,17 +120,18 @@
           "href": "https://github.com/sohamb17/streamforge/blob/main/bench/results/gate4/REPORT.md"
         },
         {
-          "value": "381 ms",
-          "unit": "median leader failover",
-          "href": "https://github.com/sohamb17/streamforge/blob/main/bench/results/gate4/REPORT.md"
+          "value": "27 ms",
+          "unit": "write pause on planned leader handover",
+          "href": "https://github.com/sohamb17/streamforge/tree/main/bench/results/mac"
         }
       ],
-      "detail": "All numbers from one shared 2 vCPU host. 250,000 synthetic events/sec held for 10 minutes with flat consumer lag; linearizable reads at 13 ms p99 under 1,000 req/s open loop load. Linearizability checked with Porcupine under leader kills, pauses and network partitions.",
+      "detail": "Throughput and read numbers from one shared 2 vCPU host: 250,000 synthetic events/sec held for 10 minutes with flat consumer lag; linearizable reads at 13 ms p99 under 1,000 req/s open loop load. Leader crash vs planned handover measured on an Apple M5 laptop (median of 5 runs each); the Kubernetes rolling restart ran on kind. Linearizability checked with Porcupine under leader kills, pauses and network partitions.",
       "bullets": [
         "Built a real time feature store in Go and Kafka that computes per zone ML features from NYC taxi trips and serves them over gRPC; sustained 250,000 synthetic events/sec for 10 minutes with flat consumer lag on a 2 vCPU host.",
-        "Replicated the online store with a 5 node Raft group (PreVote, ReadIndex, snapshots, fsynced WAL) built without a consensus library; verified linearizability with Porcupine under leader kills, pauses and network partitions, with 381 ms median failover.",
+        "Replicated the online store with a 5 node Raft group (PreVote, ReadIndex, snapshots, fsynced WAL) built without a consensus library; Porcupine verified linearizability under leader kills, pauses and partitions, and mutation testing caught 10 of 10 re-injected bugs.",
+        "Added Raft leadership transfer on SIGTERM, cutting planned restart write unavailability from 341 ms to 27 ms (median of 5 runs); a Kubernetes StatefulSet rolling restart of all 5 pods stayed linearizable with a 41 ms longest write gap.",
         "Achieved effectively once processing by committing Kafka offsets and window state atomically with feature updates in each Raft entry, yielding 0 mismatches against a batch oracle across 1M trips under repeated worker crashes.",
-        "Served linearizable reads at 13 ms p99 under 1,000 req/s open loop load, and added request coalescing that cut Redis cached p99 at 2,000 req/s from 33 ms to 22 ms."
+        "Served linearizable reads at 13 ms p99 under 1,000 req/s open loop load; request coalescing cut cached p99 at 2,000 req/s from 33 to 22 ms."
       ],
       "links": [
         {
@@ -171,7 +173,7 @@
     {
       "employer": "barclays",
       "title": "Software Engineer",
-      "level": "BA4",
+      "level": "Promoted",
       "dates": "Apr. 2025 – Jul. 2026",
       "summary": "Making distributed data systems easier to trust.",
       "bullets": [
@@ -184,7 +186,7 @@
     {
       "employer": "barclays",
       "title": "Software Engineer",
-      "level": "BA3",
+      "level": "Full-time",
       "dates": "Jul. 2023 – Mar. 2025",
       "summary": "Modernizing pipelines. Shortening the path to production.",
       "bullets": [
@@ -207,7 +209,7 @@
     {
       "employer": "barclays",
       "title": "Summer Intern",
-      "level": "BA3",
+      "level": "Internship",
       "dates": "Jun. 2022 – Jul. 2022",
       "summary": "Turning manual reconciliation into repeatable checks.",
       "bullets": [
@@ -275,11 +277,14 @@
       "name": "DevOps & tools",
       "items": [
         "Docker",
+        "Kubernetes",
         "Jenkins",
         "CI/CD",
         "GitLab",
         "Linux",
-        "Git"
+        "Git",
+        "Prometheus",
+        "Grafana"
       ]
     },
     {

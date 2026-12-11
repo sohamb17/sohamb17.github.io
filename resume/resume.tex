@@ -98,24 +98,22 @@
 
     \resumeSubheading
       {Barclays}{Pune, India}
-      {Software Engineer (promoted to BA4)}{Apr. 2025 -- Jul. 2026}
+      {Software Engineer (promoted)}{Apr. 2025 -- Jul. 2026}
       \resumeItemListStart
         \resumeItem{Designed and built a regression testing framework that compares the outputs of 50+ batch jobs across four environments after Spark runtime upgrades, catching silent correctness bugs such as race conditions and cutting validation from hours to minutes.}
         \resumeItem{Built an internal web application in React, Spring Boot and Python that generates 1M+ configurable synthetic records on demand, replacing manual test data preparation and removing the need for production data in load tests.}
-        \resumeItem{Automated reconciliation and validation of job outputs between staging and production, replacing manual checks.}
         \resumeItem{Reviewed Spark and CI pipeline changes, documented design decisions and helped onboard new engineers.}
       \resumeItemListEnd
 
     \resumeSubSubheading
-      {Software Engineer (BA3)}{Jul. 2023 -- Mar. 2025}
+      {Software Engineer}{Jul. 2023 -- Mar. 2025}
       \resumeItemListStart
         \resumeItem{Migrated 50+ production PySpark batch jobs to Spark 3.x on open-source Hadoop as one of three engineers over six months, validating performance and correctness on terabyte scale datasets (Certificate of Recognition).}
         \resumeItem{Built Jenkins and Groovy pipelines that automate builds, tests and artifact distribution across environments for 3+ repositories and 2 teams, cutting deployments from hours to minutes.}
-        \resumeItem{Profiled and tuned Spark SQL query plans on terabyte scale financial datasets, removing execution bottlenecks.}
       \resumeItemListEnd
 
     \resumeSubSubheading
-      {Summer Intern (BA3)}{Jun. 2022 -- Jul. 2022}
+      {Summer Intern}{Jun. 2022 -- Jul. 2022}
       \resumeItemListStart
         \resumeItem{Built a Python tool that compares datasets across systems and reports discrepancies over millions of records, packaged in Docker and run from a Jenkins pipeline.}
       \resumeItemListEnd
@@ -128,12 +126,13 @@
 
     \resumeProjectHeading
       {StreamForge -- Distributed Real-Time Feature Store \& Pipeline \hfill \normalfont\small \href{https://github.com/sohamb17/streamforge}{\underline{GitHub}} $|$ \href{https://sohamb17.github.io/streamforge/}{\underline{Live Demo}}}
-      {Go, Apache Kafka, gRPC, Redis, PostgreSQL, Python, Docker, Prometheus, React}
+      {Go, Apache Kafka, gRPC, Redis, PostgreSQL, Python, Docker, Kubernetes, Prometheus, React}
       \resumeItemListStart
         \resumeItem{Built a real time feature store in Go and Kafka that computes per zone ML features from NYC taxi trips and serves them over gRPC; sustained 250,000 synthetic events/sec for 10 minutes with flat consumer lag on a 2 vCPU host.}
-        \resumeItem{Replicated the online store with a 5 node Raft group (PreVote, ReadIndex, snapshots, fsynced WAL) built without a consensus library; verified linearizability with Porcupine under leader kills, pauses and network partitions, with 381 ms median failover.}
+        \resumeItem{Replicated the online store with a 5 node Raft group (PreVote, ReadIndex, snapshots, fsynced WAL) built without a consensus library; Porcupine verified linearizability under leader kills, pauses and partitions, and mutation testing caught 10 of 10 re-injected bugs.}
+        \resumeItem{Added Raft leadership transfer on SIGTERM, cutting planned restart write unavailability from 341 ms to 27 ms (median of 5 runs); a Kubernetes StatefulSet rolling restart of all 5 pods stayed linearizable with a 41 ms longest write gap.}
         \resumeItem{Achieved effectively once processing by committing Kafka offsets and window state atomically with feature updates in each Raft entry, yielding 0 mismatches against a batch oracle across 1M trips under repeated worker crashes.}
-        \resumeItem{Served linearizable reads at 13 ms p99 under 1,000 req/s open loop load, and added request coalescing that cut Redis cached p99 at 2,000 req/s from 33 ms to 22 ms.}
+        \resumeItem{Served linearizable reads at 13 ms p99 under 1,000 req/s open loop load; request coalescing cut cached p99 at 2,000 req/s from 33 to 22 ms.}
       \resumeItemListEnd
 
     \resumeProjectHeading
@@ -142,7 +141,7 @@
       \resumeItemListStart
         \resumeItem{Built a video search engine that indexes speech (Whisper), on screen text (Tesseract OCR) and frames (OpenCLIP) into timestamped clips across five retrieval channels, with LangGraph conversational search over a custom LangChain retriever.}
         \resumeItem{Engineered resumable ingestion on PostgreSQL with job leases, attempt generations, checksummed stage manifests and atomically published index versions, verified by worker crash, duplicate submission and failed reindex tests.}
-        \resumeItem{Developed a Go API with streaming uploads, SSRF safe URL import, idempotent jobs and signed media URLs in front of a Python FastAPI retrieval service on pgvector and PostgreSQL full text search.}
+        \resumeItem{Developed a Go API with streaming uploads, SSRF safe URL import, idempotent jobs and signed media URLs in front of a Python FastAPI retrieval service on pgvector, with micro-batched query encoding for 1.5x throughput at 32 clients.}
         \resumeItem{Evaluated six retrieval arms on held out videos: a scikit-learn scorer over 25 cross modal features raised top 1 success from 26\% to 48\% over fixed rank fusion, while transcript only search reached 56\% (79 AI written labels).}
       \resumeItemListEnd
 
@@ -155,7 +154,7 @@
      \textbf{Languages}{: Python, Java, Go, SQL, TypeScript, JavaScript, C++, Bash} \\
      \textbf{Distributed Systems \& Data}{: Apache Kafka, Apache Spark, PostgreSQL, MongoDB, Redis, pgvector, Hadoop (HDFS)} \\
      \textbf{ML \& Retrieval}{: PyTorch, TensorFlow, scikit-learn, LangChain, LangGraph, pandas, NumPy} \\
-     \textbf{DevOps \& Tools}{: Docker, Jenkins, GitLab CI/CD, Linux, Git, AI coding tools (Claude Code, Copilot, Cursor)} \\
+     \textbf{DevOps \& Tools}{: Docker, Kubernetes, Jenkins, GitLab CI/CD, Prometheus, Grafana, Linux, Claude Code, Copilot, Cursor} \\
      \textbf{Frameworks \& Protocols}{: Spring Boot, FastAPI, React, Angular, Node.js, Express, REST APIs, gRPC}
     }}
  \end{itemize}
